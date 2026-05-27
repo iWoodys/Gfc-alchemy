@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alchemy Builder</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Grand Fantasia · Chronicles</p>
+        <h1>Alchemy Builder</h1>
+      </div>
+      <div class="top-actions">
+        <button id="themeBtn" class="ghost-btn" type="button">☾</button>
+        <button id="resetBtn" class="danger-btn" type="button">Restaurar tabla</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel controls-panel">
+        <div class="section-title">
+          <h2>Configuración</h2>
+          <span id="statusPill" class="pill">Listo</span>
+        </div>
+
+        <label class="field">
+          <span>Tabla</span>
+          <select id="alchemyType">
+            <option value="N">Alch-N · Normal</option>
+            <option value="M">Alch-M · Mágica</option>
+            <option value="S">Alch-S · Súper</option>
+          </select>
+        </label>
+
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button id="langEs" class="active" type="button">Español</button>
+          <button id="langEn" type="button">English</button>
+        </div>
+
+        <div class="selected-box">
+          <div>
+            <p class="mini-label">Slot seleccionado</p>
+            <strong id="selectedSlotLabel">Ronda 1 · Slot 1</strong>
+          </div>
+          <button id="clearSlotBtn" class="ghost-btn" type="button">Limpiar</button>
+        </div>
+
+        <label class="field">
+          <span>Cantidad</span>
+          <input id="qtyInput" type="number" min="1" value="1" />
+        </label>
+
+        <label class="field">
+          <span>Buscar item por nombre o ID</span>
+          <input id="searchInput" type="search" placeholder="Ej: diamante, mount, 8693..." autocomplete="off" />
+        </label>
+
+        <div class="search-meta">
+          <span id="resultCount">0 resultados</span>
+          <span id="dbCount"></span>
+        </div>
+
+        <div id="results" class="results"></div>
+      </section>
+
+      <section class="panel preview-panel">
+        <div class="section-title preview-title">
+          <div>
+            <h2>Vista previa</h2>
+            <p id="subtitle">Tabla editable de alquimia</p>
+          </div>
+          <button id="exportBtn" class="primary-btn" type="button">Exportar TXT</button>
+        </div>
+
+        <div class="alchemy-frame">
+          <div id="alchemyGrid" class="alchemy-grid" aria-label="Tabla de alquimia"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
